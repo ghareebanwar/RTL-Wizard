@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "RTL Wizard",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "RTL/LTR text direction toggle for Arabic, Hebrew, Syriac, and 200+ RTL languages with smart auto-detection.",
   "author": "Ghareeb Aleleiwi",
   "icons": {
@@ -9,14 +9,23 @@
     "48":  "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+  "action": {
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "RTL Wizard — click to toggle mode"
+  },
   "permissions": ["storage", "contextMenus", "scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },
   "content_scripts": [
     {
-      "matches": ["https://claude.ai/*"],
+      "matches": ["<all_urls>"],
       "js": ["content.js"],
       "run_at": "document_end"
     }
   ],
-  "homepage_url": "https://github.com/ghareebanwar/RTL_Wizard"
+  "homepage_url": "https://github.com/ghareebanwar/RTL-Wizard"
 }

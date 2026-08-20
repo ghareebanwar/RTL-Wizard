@@ -10,7 +10,7 @@
 [![Rating](https://img.shields.io/chrome-web-store/rating/ojcbbhpcljbeeijfebjcfcphbljmefno?color=f1c40f&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/rtl-wizard/ojcbbhpcljbeeijfebjcfcphbljmefno)
 [![Users](https://img.shields.io/chrome-web-store/users/ojcbbhpcljbeeijfebjcfcphbljmefno?color=2980b9&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/rtl-wizard/ojcbbhpcljbeeijfebjcfcphbljmefno)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.0.0-8e44ad)](https://github.com/ghareebanwar/RTL-Wizard/releases)
+[![Version](https://img.shields.io/badge/version-3.1.0-8e44ad)](https://github.com/ghareebanwar/RTL-Wizard/releases)
 
 <a href="https://chromewebstore.google.com/detail/rtl-wizard/ojcbbhpcljbeeijfebjcfcphbljmefno">
   <img src="https://storage.googleapis.com/web-dev-uploads/image/WlD8wC6g8khYWPJUsQceQkhXSlv1/UV4C4ybeBTsZt43U4xis.png" alt="Available in the Chrome Web Store" width="200" />
@@ -33,7 +33,8 @@
 ### Controls
 - **Left-click** the pill button → cycle modes
 - **Right-click** the pill button → open settings panel
-- **Right-click** any page → RTL Wizard context menu
+- **Toolbar icon** → cycle modes
+- **Right-click** any page → RTL Wizard context menu (mode switch + ⚙ Settings)
 - `Ctrl+Shift+R` → cycle modes
 - `Ctrl+Shift+1` → OFF &nbsp;|&nbsp; `Ctrl+Shift+2` → RTL &nbsp;|&nbsp; `Ctrl+Shift+3` → LTR &nbsp;|&nbsp; `Ctrl+Shift+4` → AUTO
 
@@ -49,13 +50,15 @@
 
 ### Additional Features
 - Per-site memory (different mode per domain)
-- Excluded sites blacklist
+- Excluded sites blacklist (synced across every site)
 - Night mode (auto-activates after 18:00)
 - Focus mode (dims distractions)
 - Sound feedback (toggleable)
 - Toast notifications on mode switch
 - Usage statistics + switch history (last 50 entries)
 - Developer mode with console logs
+- Show/hide the floating pill icon (hidden by default — settings panel stays reachable via the toolbar icon or the page's right-click menu)
+- Arabic UI language option for the settings panel (EN / عربي)
 
 ---
 
@@ -108,6 +111,16 @@ RTL-Wizard/
 ---
 
 ## 📋 Changelog
+
+### v3.1.0 (August 2026)
+- Fixed: page right-click menu (RTL/LTR/AUTO/OFF) no longer fails on first use
+- Fixed: settings now stored globally (`chrome.storage.local`) instead of per-site, with automatic migration
+- Fixed: `Ctrl+Shift+<key>` no longer blocks unrelated shortcuts on other keys
+- Fixed: context menu registration no longer risks breaking after an update
+- Fixed: RTL mode no longer forces links to LTR — Arabic link text renders correctly
+- Added: toolbar icon now cycles the direction mode
+- Added: "Show floating icon" setting (hidden by default) + a "⚙ Settings" entry in the page context menu
+- Added: Arabic UI language option for the settings panel
 
 ### v3.0.0 (May 2026)
 - Added context menu (right-click any page)
