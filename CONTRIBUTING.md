@@ -36,7 +36,7 @@ git clone https://github.com/YOUR_USERNAME/RTL-Wizard.git
 # Click "Load unpacked" → select the cloned folder
 
 # 3. Make your changes to content.js or background.js
-# Chrome reloads the extension automatically on file save
+# Click the Reload button on chrome://extensions after each change
 ```
 
 ---
@@ -48,20 +48,23 @@ git clone https://github.com/YOUR_USERNAME/RTL-Wizard.git
 - Test with Arabic, Hebrew, or another RTL language
 - Keep commit messages clear:
   - `fix: correct AUTO mode detection for nested elements`
-  - `feat: add support for Tifinagh script`
+  - `feat: add support for Garay script`
   - `docs: update README installation steps`
 
 ---
 
 ## 🌍 Adding RTL Script Support
 
-To add a new RTL Unicode range, edit `content.js`:
+To add a new RTL Unicode range, extend `RTL_REGEX` in `content.js`:
 
 ```javascript
-const RTL_REGEX = /[\u0590-\u05FF ... YOUR_NEW_RANGE]/;
+const RTL_REGEX = /[\u0590-\u05FF ... YOUR_NEW_RANGE]/u;
 ```
 
-Reference: [Unicode RTL Scripts](https://www.unicode.org/reports/tr9/)
+Write code points above `U+FFFF` as `\u{10D40}`, not `\u10D40`. To show the script's
+name while typing, also add it to `SCRIPT_NAMES` and `detectScript()`.
+
+Reference: [Unicode Bidirectional Algorithm](https://www.unicode.org/reports/tr9/)
 
 ---
 

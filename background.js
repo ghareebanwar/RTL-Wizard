@@ -1,4 +1,4 @@
-// RTL Wizard v3.1 — Background Service Worker
+// RTL Wizard v3.2 — Background Service Worker
 // Developed by: Ghareeb Aleleiwi
 
 chrome.runtime.onInstalled.addListener(() => {
@@ -16,6 +16,9 @@ chrome.runtime.onInstalled.addListener(() => {
     });
 });
 
+// Browser pages (chrome://, the Web Store) refuse injection; nothing to do there.
+const ignoreBlockedPage = () => {};
+
 const modeMap = { 'rtl-rtl':'RTL', 'rtl-ltr':'LTR', 'rtl-auto':'AUTO', 'rtl-off':'OFF' };
 
 chrome.action.onClicked.addListener((tab) => {
@@ -26,7 +29,7 @@ chrome.action.onClicked.addListener((tab) => {
                 window.rtlwizCycle();
             }
         }
-    });
+    }).catch(ignoreBlockedPage);
 });
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
@@ -38,7 +41,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
                     window.rtlwizOpenPanel();
                 }
             }
-        });
+        }).catch(ignoreBlockedPage);
         return;
     }
 
@@ -56,5 +59,5 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
             }
         },
         args: [mode]
-    });
+    }).catch(ignoreBlockedPage);
 });

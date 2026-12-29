@@ -4,13 +4,13 @@
 
 # RTL Wizard
 
-**Professional bidirectional text direction control for Arabic, Hebrew, Persian, Urdu, and 200+ RTL languages**
+**Professional bidirectional text direction control for Arabic, Hebrew, Persian, Urdu, and other languages in 11 RTL scripts**
 
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/ojcbbhpcljbeeijfebjcfcphbljmefno?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white&color=16a085)](https://chromewebstore.google.com/detail/rtl-wizard/ojcbbhpcljbeeijfebjcfcphbljmefno)
 [![Rating](https://img.shields.io/chrome-web-store/rating/ojcbbhpcljbeeijfebjcfcphbljmefno?color=f1c40f&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/rtl-wizard/ojcbbhpcljbeeijfebjcfcphbljmefno)
 [![Users](https://img.shields.io/chrome-web-store/users/ojcbbhpcljbeeijfebjcfcphbljmefno?color=2980b9&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/rtl-wizard/ojcbbhpcljbeeijfebjcfcphbljmefno)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.1.0-8e44ad)](https://github.com/ghareebanwar/RTL-Wizard/releases)
+[![Version](https://img.shields.io/badge/version-3.2.0-8e44ad)](https://github.com/ghareebanwar/RTL-Wizard/releases)
 
 <a href="https://chromewebstore.google.com/detail/rtl-wizard/ojcbbhpcljbeeijfebjcfcphbljmefno">
   <img src="https://storage.googleapis.com/web-dev-uploads/image/WlD8wC6g8khYWPJUsQceQkhXSlv1/UV4C4ybeBTsZt43U4xis.png" alt="Available in the Chrome Web Store" width="200" />
@@ -39,9 +39,9 @@
 - `Ctrl+Shift+1` → OFF &nbsp;|&nbsp; `Ctrl+Shift+2` → RTL &nbsp;|&nbsp; `Ctrl+Shift+3` → LTR &nbsp;|&nbsp; `Ctrl+Shift+4` → AUTO
 
 ### Smart Detection
-- Auto-detect language **while typing** in any input
+- Auto-detect language **while typing** (optional) — sets the direction of that text field only; always on for chat message boxes in AUTO mode
 - Auto-detect **page language** from `lang` / `dir` attributes
-- Smart exceptions — code blocks, links, and dates stay LTR
+- Smart exceptions — code blocks, dates, and email, password, URL, phone, and number fields stay LTR in RTL mode
 
 ### Customization
 - Button position (4 corners), size (40–100px), and color
@@ -50,14 +50,14 @@
 
 ### Additional Features
 - Per-site memory (different mode per domain)
-- Excluded sites blacklist (synced across every site)
-- Night mode (auto-activates after 18:00)
-- Focus mode (dims distractions)
+- Excluded sites list (applies in all tabs right away)
+- Night mode (darkens the floating icon from 18:00 to 06:00)
+- Focus mode (dims everything around the main content)
 - Sound feedback (toggleable)
 - Toast notifications on mode switch
-- Usage statistics + switch history (last 50 entries)
+- Usage statistics + switch history (last 50 mode switches, without site names)
 - Developer mode with console logs
-- Show/hide the floating pill icon (hidden by default — settings panel stays reachable via the toolbar icon or the page's right-click menu)
+- Show/hide the floating pill icon (hidden by default — settings panel stays reachable via the page's right-click menu)
 - Arabic UI language option for the settings panel (EN / عربي)
 
 ---
@@ -105,12 +105,27 @@ RTL-Wizard/
 ├── content.js
 ├── background.js
 ├── README.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── PRIVACY.md
 └── LICENSE
 ```
 
 ---
 
 ## 📋 Changelog
+
+### v3.2.0 (December 2026)
+- Added: typing direction detection in chat message boxes and other rich text editors
+- Changed: typing detection now affects only the field being typed in, not the whole page
+- Fixed: settings panel tabs, mode buttons, and themes now respond to clicks
+- Fixed: AUTO mode keeps centered headings, table columns, and menus as designed
+- Changed: AUTO mode no longer flips an English paragraph because it quotes an Arabic word
+- Fixed: OFF mode restores the page exactly as it was
+- Fixed: excluding a site takes effect immediately and can be undone from that site
+- Removed: site names from the switch history
+- Fixed: `Ctrl+Shift+1`–`4` on layouts where Shift changes the digit keys
+- See [CHANGELOG.md](CHANGELOG.md) for the full list
 
 ### v3.1.0 (August 2026)
 - Fixed: page right-click menu (RTL/LTR/AUTO/OFF) no longer fails on first use
@@ -134,7 +149,7 @@ RTL-Wizard/
 - Added keyboard shortcuts `Ctrl+Shift+1–4`
 - Added auto page language detection
 - Improved UI with tabbed dark-theme settings panel
-- Firefox / Edge compatible API
+- Edge compatible API
 
 ### v1.0.0 (May 2026)
 - Initial release
@@ -152,6 +167,12 @@ RTL-Wizard/
 **Ghareeb Aleleiwi**
 Firmware & Electronics Engineer
 📧 ghareebanwar@yahoo.com
+
+---
+
+## 🔒 Privacy
+
+Nothing is sent anywhere; settings are stored only on your device. See the [Privacy Policy](PRIVACY.md).
 
 ---
 
