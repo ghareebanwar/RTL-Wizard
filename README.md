@@ -10,7 +10,7 @@
 [![Rating](https://img.shields.io/chrome-web-store/rating/ojcbbhpcljbeeijfebjcfcphbljmefno?color=f1c40f&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/rtl-wizard/ojcbbhpcljbeeijfebjcfcphbljmefno)
 [![Users](https://img.shields.io/chrome-web-store/users/ojcbbhpcljbeeijfebjcfcphbljmefno?color=2980b9&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/rtl-wizard/ojcbbhpcljbeeijfebjcfcphbljmefno)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.2.0-8e44ad)](https://github.com/ghareebanwar/RTL-Wizard/releases)
+[![Version](https://img.shields.io/badge/version-3.2.1-8e44ad)](https://github.com/ghareebanwar/RTL-Wizard/releases)
 
 <a href="https://chromewebstore.google.com/detail/rtl-wizard/ojcbbhpcljbeeijfebjcfcphbljmefno">
   <img src="https://storage.googleapis.com/web-dev-uploads/image/WlD8wC6g8khYWPJUsQceQkhXSlv1/UV4C4ybeBTsZt43U4xis.png" alt="Available in the Chrome Web Store" width="200" />
@@ -35,7 +35,6 @@
 - **Right-click** the pill button → open settings panel
 - **Toolbar icon** → cycle modes
 - **Right-click** any page → RTL Wizard context menu (mode switch + ⚙ Settings)
-- `Ctrl+Shift+R` → cycle modes
 - `Ctrl+Shift+1` → OFF &nbsp;|&nbsp; `Ctrl+Shift+2` → RTL &nbsp;|&nbsp; `Ctrl+Shift+3` → LTR &nbsp;|&nbsp; `Ctrl+Shift+4` → AUTO
 
 ### Smart Detection
@@ -108,12 +107,17 @@ RTL-Wizard/
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── PRIVACY.md
+├── PRIVACY-EDGE.md
 └── LICENSE
 ```
 
 ---
 
 ## 📋 Changelog
+
+### v3.2.1 (December 2026)
+- Removed: `Ctrl+Shift+R`, so the browser's own full reload works again
+- Changed: the same package is now used for Chrome and Microsoft Edge
 
 ### v3.2.0 (December 2026)
 - Added: typing direction detection in chat message boxes and other rich text editors
@@ -172,7 +176,7 @@ Firmware & Electronics Engineer
 
 ## 🔒 Privacy
 
-Nothing is sent anywhere; settings are stored only on your device. See the [Privacy Policy](PRIVACY.md).
+Nothing is sent anywhere; settings are stored only on your device. See the [Privacy Policy](PRIVACY.md) (for Microsoft Edge: [PRIVACY-EDGE.md](PRIVACY-EDGE.md)).
 
 ---
 

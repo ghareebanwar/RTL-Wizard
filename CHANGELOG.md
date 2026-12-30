@@ -5,6 +5,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [3.2.1] - 2026-12-31
+
+### Added
+- Privacy policy for Microsoft Edge ([PRIVACY-EDGE.md](PRIVACY-EDGE.md)). The settings
+  panel links to the policy that matches the browser it is running in.
+
+### Changed
+- One package is now used for both the Chrome Web Store and Microsoft Edge Add-ons.
+- The manifest no longer sets `homepage_url`.
+
+### Removed
+- `Ctrl+Shift+R` shortcut. It blocked the browser's own full reload. Use the toolbar
+  icon to go through the modes, or `Ctrl+Shift+1`–`4` to choose one.
+
+---
+
 ## [3.2.0] - 2026-12-30
 
 ### Added

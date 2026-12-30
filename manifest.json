@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "RTL Wizard",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "description": "RTL/LTR text direction toggle with smart auto-detection for Arabic, Hebrew, Syriac, and other languages in 11 RTL scripts.",
   "author": "Ghareeb Aleleiwi",
   "icons": {
@@ -26,6 +26,5 @@
       "js": ["content.js"],
       "run_at": "document_end"
     }
-  ],
-  "homepage_url": "https://github.com/ghareebanwar/RTL-Wizard"
+  ]
 }

@@ -90,7 +90,10 @@
         mixed:   { mode: 'AUTO', color: '#8e44ad', position: 'top_right'    },
     };
     const RTL_LANG_CODES = ['ar','fa','he','ur','ps','ku','sd','yi','ug','dv','ff','rhg'];
-    const PRIVACY_URL    = 'https://github.com/ghareebanwar/RTL-Wizard/blob/main/PRIVACY.md';
+    // Each add-on store requires a policy written for its own browser, so the
+    // panel links to the one that matches the browser it is running in.
+    const PRIVACY_URL    = 'https://github.com/ghareebanwar/RTL-Wizard/blob/main/' +
+        (/\bEdg(A|iOS)?\//.test(navigator.userAgent) ? 'PRIVACY-EDGE.md' : 'PRIVACY.md');
     const EXCLUDED_KEY   = 'rtlwiz_excluded';
     const hostname       = window.location.hostname;
 
@@ -135,7 +138,7 @@
             noSites: 'No excluded sites.',
             remove: 'Remove',
             privacyNote: 'Your data stays on this device.', privacyLink: 'Privacy policy',
-            pillTooltip: 'RTL Wizard  |  Left-click: toggle  |  Right-click: settings  |  Toolbar icon: cycle  |  Ctrl+Shift+R',
+            pillTooltip: 'RTL Wizard  |  Left-click: toggle  |  Right-click: settings  |  Toolbar icon: cycle  |  Ctrl+Shift+1–4',
         },
         ar: {
             siteIsExcluded: 'هذا الموقع مستثنى',
@@ -171,7 +174,7 @@
             noSites: 'لا توجد مواقع مستثناة.',
             remove: 'إزالة',
             privacyNote: 'بياناتك تبقى على هذا الجهاز.', privacyLink: 'سياسة الخصوصية',
-            pillTooltip: 'RTL Wizard  |  نقرة يسار: تبديل  |  نقرة يمين: الإعدادات  |  أيقونة الشريط: تبديل  |  Ctrl+Shift+R',
+            pillTooltip: 'RTL Wizard  |  نقرة يسار: تبديل  |  نقرة يمين: الإعدادات  |  أيقونة الشريط: تبديل  |  Ctrl+Shift+1–4',
         },
     };
 
@@ -1320,7 +1323,8 @@
         // ══════════════════════════════════════════════════════════════
         // KEYBOARD SHORTCUTS
         // ══════════════════════════════════════════════════════════════
-        const SHORTCUT_CODES = { KeyR: 'R', Digit1: '1', Digit2: '2', Digit3: '3', Digit4: '4' };
+        // Ctrl+Shift+R is left alone: it is the browser's own full reload.
+        const SHORTCUT_CODES = { Digit1: '1', Digit2: '2', Digit3: '3', Digit4: '4' };
         document.addEventListener('keydown', e => {
             if (!e.ctrlKey || !e.shiftKey) return;
             // Match e.code, not e.key: with Shift held, US layouts report
@@ -1329,7 +1333,6 @@
             if (!key || siteExcluded) return;
             e.preventDefault();
             switch (key) {
-                case 'R': { const i = MODES.indexOf(currentMode); setMode(MODES[(i+1)%MODES.length]); break; }
                 case '1': setMode('OFF');  break;
                 case '2': setMode('RTL');  break;
                 case '3': setMode('LTR');  break;

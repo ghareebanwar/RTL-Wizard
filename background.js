@@ -16,7 +16,7 @@ chrome.runtime.onInstalled.addListener(() => {
     });
 });
 
-// Browser pages (chrome://, the Web Store) refuse injection; nothing to do there.
+// Internal browser pages and extension stores refuse injection; nothing to do there.
 const ignoreBlockedPage = () => {};
 
 const modeMap = { 'rtl-rtl':'RTL', 'rtl-ltr':'LTR', 'rtl-auto':'AUTO', 'rtl-off':'OFF' };
